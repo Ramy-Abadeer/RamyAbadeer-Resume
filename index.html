@@ -1,294 +1,393 @@
 <!DOCTYPE html>
-    <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content="Ramy-Abadeer_Portfoilo">
-        <meta name="author" content="Ramy Abadeer">
-        <!-- ===== CSS ===== -->
-        <link rel="stylesheet" href="assets/css/styles.css">
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ramy Abadeer — Application Software Consultant · Planon &amp; CAFM</title>
+  <meta name="description" content="Ramy Abadeer — Application Software Consultant with 8 years in CAFM / IWMS: Planon, IBM Maximo and MRI Software. Workflow design, self-service portals, maintenance and space management, reporting and UAT in Saudi Arabia and Egypt.">
+  <meta name="author" content="Ramy Abadeer">
+  <meta property="og:title" content="Ramy Abadeer — Application Software Consultant · Planon &amp; CAFM">
+  <meta property="og:description" content="8 years in CAFM / IWMS — Planon, IBM Maximo, MRI Software: workflows, self-service portals, maintenance, space and reporting.">
+  <meta property="og:image" content="https://ramy-abadeer.github.io/RamyAbadeer-Resume/assets/img/ramy-profile.png">
+  <meta property="og:type" content="profile">
+  <meta name="theme-color" content="#0B1220">
+  <link rel="icon" type="image/png" href="assets/img/ramy-face.png">
+  <link rel="apple-touch-icon" href="assets/img/ramy-face.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0B1220; --bg2: #0F1729; --card: #121C30; --card2: #16223A; --line: #22304A; --line2: #2C3D5C;
+      --ink: #E6ECF5; --ink2: #B3C0D4; --mut: #7F8FA8; --accent: #3B82F6; --accent2: #22D3EE; --ok: #34D399;
+      --shadow: 0 20px 60px -20px rgba(0,0,0,.55); --r: 18px;
+    }
+    [data-theme="light"] {
+      --bg: #F6F8FC; --bg2: #EEF2F9; --card: #FFFFFF; --card2: #F4F7FC; --line: #E1E7F0; --line2: #CED8E6;
+      --ink: #0F172A; --ink2: #334155; --mut: #64748B; --shadow: 0 20px 50px -24px rgba(15,23,42,.18);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+    .wrap { width: min(1120px, 92vw); margin: 0 auto; }
+    .muted { color: var(--mut); }
+    header { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(14px); background: color-mix(in srgb, var(--bg) 78%, transparent); border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; gap: 12px; height: 68px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; text-decoration: none; letter-spacing: -.01em; }
+    .logo img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; background: #fff; box-shadow: 0 0 0 2px var(--accent); }
+    .links { display: flex; gap: 4px; margin-inline-start: auto; }
+    .links a { text-decoration: none; color: var(--ink2); font-size: 14.5px; font-weight: 500; padding: 8px 12px; border-radius: 10px; }
+    .links a:hover, .links a.on { color: var(--ink); background: var(--card2); }
+    .icon-btn { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line2); background: var(--card); color: var(--ink); display: grid; place-items: center; cursor: pointer; flex: none; }
+    .icon-btn:hover { border-color: var(--accent); }
+    .menu-btn { display: none; }
+    @media (max-width: 860px) {
+      .links { position: fixed; inset: 68px 0 auto 0; flex-direction: column; background: var(--bg); border-bottom: 1px solid var(--line); padding: 12px 4vw 18px; display: none; }
+      .links.open { display: flex; }
+      .menu-btn { display: grid; margin-inline-start: auto; }
+    }
+    .hero { position: relative; overflow: hidden; padding: 72px 0 48px; }
+    .hero::before { content: ""; position: absolute; inset: -20% -10% auto auto; width: 720px; height: 720px; background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 28%, transparent), transparent); pointer-events: none; }
+    .hero::after { content: ""; position: absolute; inset: auto auto -30% -10%; width: 560px; height: 560px; background: radial-gradient(closest-side, color-mix(in srgb, var(--accent2) 16%, transparent), transparent); pointer-events: none; }
+    .hero-grid { position: relative; display: grid; grid-template-columns: 1.25fr .9fr; gap: 48px; align-items: center; }
+    .badge { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--ink2); background: var(--card); border: 1px solid var(--line2); border-radius: 999px; padding: 6px 14px; }
+    .badge i { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ok) 22%, transparent); }
+    h1 { font-size: clamp(38px, 5.4vw, 62px); line-height: 1.05; letter-spacing: -.035em; margin: 20px 0 14px; font-weight: 800; }
+    h1 .grad { background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { font-size: clamp(16.5px, 1.6vw, 19px); color: var(--ink2); max-width: 620px; margin: 0 0 28px; }
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-flex; align-items: center; gap: 9px; height: 48px; padding: 0 22px; border-radius: 14px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid var(--line2); background: var(--card); color: var(--ink); transition: transform .15s, border-color .15s; }
+    .btn:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .btn.primary { background: linear-gradient(135deg, var(--accent), #2563EB); border-color: transparent; color: #fff; box-shadow: 0 12px 30px -12px var(--accent); }
+    .btn svg { width: 18px; height: 18px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 36px; max-width: 560px; }
+    .stat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+    .stat b { display: block; font-size: 24px; letter-spacing: -.02em; }
+    .stat span { font-size: 13px; color: var(--mut); }
+    @media (max-width: 520px) { .stat { padding: 12px; } .stat b { font-size: 19px; white-space: nowrap; } .stat span { font-size: 12px; } }
+    .portrait { position: relative; justify-self: center; width: min(400px, 100%); aspect-ratio: 1; }
+    .portrait .halo { position: absolute; inset: -14px; border-radius: 50%; background: conic-gradient(from 200deg, var(--accent), var(--accent2), transparent 55%, var(--accent)); opacity: .9; filter: blur(.5px); }
+    .portrait .halo::after { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: var(--bg); }
+    .portrait img { position: relative; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; box-shadow: var(--shadow); }
+    @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } .portrait { order: -1; width: min(300px, 80vw); } .hero { padding-top: 40px; } }
+    section { padding: 72px 0; }
+    .eyebrow { color: var(--accent); font-weight: 700; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+    h2 { font-size: clamp(28px, 3.4vw, 38px); letter-spacing: -.03em; line-height: 1.15; margin: 8px 0 14px; }
+    .sub { color: var(--ink2); max-width: 680px; margin: 0 0 36px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 24px; }
+    .alt { background: var(--bg2); border-block: 1px solid var(--line); }
+    .about { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: start; }
+    .about p { color: var(--ink2); margin: 0 0 14px; font-size: 16.5px; }
+    .facts { display: grid; gap: 16px; }
+    .fact { display: flex; gap: 14px; align-items: flex-start; }
+    .fact em { flex: none; font-style: normal; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
+    .fact b { display: block; font-size: 15px; } .fact span { font-size: 14px; color: var(--mut); }
+    @media (max-width: 860px) { .about { grid-template-columns: 1fr; } }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    @media (max-width: 960px) { .grid3 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 620px) { .grid3 { grid-template-columns: 1fr; } }
+    .svc { transition: transform .2s, border-color .2s; }
+    .svc:hover { transform: translateY(-4px); border-color: var(--line2); }
+    .svc .ic { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; margin-bottom: 16px; color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent2)); }
+    .svc .ic svg { width: 22px; height: 22px; }
+    .svc h3 { margin: 0 0 8px; font-size: 18px; letter-spacing: -.01em; }
+    .svc p { margin: 0; color: var(--ink2); font-size: 15px; }
+    .tl { position: relative; display: grid; gap: 18px; }
+    .tl::before { content: ""; position: absolute; left: 19px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--accent), var(--line)); }
+    .job { position: relative; padding-left: 58px; }
+    .job .dot { position: absolute; left: 10px; top: 26px; width: 20px; height: 20px; border-radius: 50%; background: var(--bg); border: 4px solid var(--accent); }
+    .job.past .dot { border-color: var(--line2); }
+    .job-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+    .job h3 { margin: 0; font-size: 19px; letter-spacing: -.01em; }
+    .job .co { color: var(--accent); font-weight: 600; }
+    .job .when { margin-inline-start: auto; font-size: 13.5px; color: var(--mut); font-weight: 600; white-space: nowrap; }
+    .job ul { margin: 12px 0 0; padding-left: 18px; color: var(--ink2); font-size: 15px; }
+    .job li { margin-bottom: 6px; }
+    @media (max-width: 620px) { .tl::before { left: 9px; } .job { padding-left: 32px; } .job .dot { left: 0; } .job .when { margin-inline-start: 0; width: 100%; } }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .tag { font-size: 12.5px; font-weight: 600; color: var(--ink2); background: var(--card2); border: 1px solid var(--line); border-radius: 999px; padding: 4px 11px; }
+    .proj { display: flex; flex-direction: column; gap: 10px; }
+    .proj .kind { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent2); }
+    [data-theme="light"] .proj .kind { color: #0E7490; }
+    .proj h3 { margin: 0; font-size: 18px; }
+    .proj p { margin: 0; color: var(--ink2); font-size: 15px; flex: 1; }
+    .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    @media (max-width: 860px) { .shots { grid-template-columns: 1fr; } }
+    .shot { overflow: hidden; padding: 0; }
+    .shot .img { aspect-ratio: 16/10; overflow: hidden; border-bottom: 1px solid var(--line); background: var(--card2); }
+    .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .5s; }
+    .shot:hover img { transform: scale(1.04); }
+    .shot .body { padding: 16px 18px; display: flex; align-items: center; gap: 10px; }
+    .shot .body b { flex: 1; font-size: 15.5px; }
+    .skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    @media (max-width: 760px) { .skills { grid-template-columns: 1fr; } }
+    .skills h3 { margin: 0 0 4px; font-size: 16px; display: flex; align-items: center; gap: 10px; }
+    .skills h3 em { font-style: normal; min-width: 30px; height: 30px; padding: 0 6px; border-radius: 9px; display: grid; place-items: center; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); font-size: 13px; }
+    .certs { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+    .cert { display: flex; gap: 14px; align-items: center; text-decoration: none; transition: border-color .2s; }
+    a.cert:hover { border-color: var(--accent); }
+    .cert em { flex: none; font-style: normal; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: color-mix(in srgb, var(--ok) 14%, transparent); color: var(--ok); }
+    .cert b { display: block; font-size: 15px; line-height: 1.35; } .cert span { font-size: 13px; color: var(--mut); }
+    .contact { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; align-items: center; background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 16%, var(--card)), var(--card)); border: 1px solid var(--line2); border-radius: 26px; padding: 40px; }
+    .contact h2 { margin-top: 0; }
+    .clinks { display: grid; gap: 12px; }
+    .clink { display: flex; align-items: center; gap: 14px; text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; transition: border-color .2s, transform .2s; }
+    .clink:hover { border-color: var(--accent); transform: translateX(3px); }
+    .clink em { flex: none; font-style: normal; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--card2); color: var(--accent); }
+    .clink b { display: block; font-size: 15px; } .clink span { font-size: 13.5px; color: var(--mut); word-break: break-all; }
+    @media (max-width: 860px) { .contact { grid-template-columns: 1fr; padding: 26px; } }
+    footer { padding: 30px 0 40px; color: var(--mut); font-size: 14px; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-flow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M6 9v3a3 3 0 0 0 3 3h6"/></symbol>
+    <symbol id="i-portal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h3M8 17h6"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></symbol>
+    <symbol id="i-space" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-lang" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+    <symbol id="i-in" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4v11H3zM10 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6v5.4h-4v-4.8c0-1.2 0-2.7-1.6-2.7s-1.9 1.3-1.9 2.6v4.9h-4z"/></symbol>
+    <symbol id="i-gh" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 3 .8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7c-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.2z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.2 13.8L7 22l5-3 5 3-1.2-8.2"/></symbol>
+  </svg>
 
-        <!-- ===== BOX ICONS ===== -->
-        <link href='https://cdn.jsdelivr.net/npm/boxicons@2.0.5/css/boxicons.min.css' rel='stylesheet'>
-        <link rel="shortcut icon" type="image/x-icon" href="assets/img/ramy.png">
+  <header>
+    <nav class="nav wrap" aria-label="Main">
+      <a href="#top" class="logo"><img src="assets/img/ramy-face.png" alt="" width="36" height="36">Ramy Abadeer</a>
+      <div class="links" id="links">
+        <a href="#about">About</a><a href="#services">Expertise</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+      </div>
+      <button class="icon-btn menu-btn" id="menu" aria-label="Open menu" aria-expanded="false"><svg width="20" height="20"><use href="#i-menu"/></svg></button>
+      <button class="icon-btn" id="theme" aria-label="Switch light / dark"><svg width="18" height="18"><use href="#i-sun"/></svg></button>
+    </nav>
+  </header>
 
-        <title>Ramy Abadeer</title>
-    </head>
-    <body>
-        <!--===== HEADER =====-->
-        <header class="l-header">
-            <nav class="nav bd-grid">
-                <div>
-                    <a href="#" class="nav__logo">Ramy Abadeer</a>
-                </div>
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="badge"><i></i>Application Software Consultant · Virtual IT</span>
+          <h1>Planon &amp; CAFM<br><span class="grad">Consultant</span></h1>
+          <p class="lead">8 years turning facilities operations into working systems. I implement and configure Planon, IBM Maximo and MRI CAFM so maintenance, space and service teams run their daily work in one place — with the workflows, portals and reports to prove it.</p>
+          <div class="cta">
+            <a class="btn primary" href="#contact"><svg><use href="#i-mail"/></svg>Get in touch</a>
+            <a class="btn" href="https://www.linkedin.com/in/ramyabadeer/" target="_blank" rel="noopener"><svg><use href="#i-in"/></svg>LinkedIn</a>
+          </div>
+          <div class="stats">
+            <div class="stat"><b>8 yrs</b><span>in CAFM / IWMS</span></div>
+            <div class="stat"><b>3</b><span>platforms: Planon · Maximo · MRI</span></div>
+            <div class="stat"><b>KSA · EG</b><span>projects delivered</span></div>
+          </div>
+        </div>
+        <div class="portrait">
+          <div class="halo"></div>
+          <img src="assets/img/ramy-profile.png" alt="Ramy Abadeer" width="640" height="640">
+        </div>
+      </div>
+    </section>
 
-                <div class="nav__menu" id="nav-menu">
-                    <ul class="nav__list">
-                        <li class="nav__item"><a href="#home" class="nav__link active">Home</a></li>
-                        <li class="nav__item"><a href="#about" class="nav__link">About</a></li>
-                        <li class="nav__item"><a href="#skills" class="nav__link">Skills</a></li>
-                        <li class="nav__item"><a href="#portfolio" class="nav__link">Portfolio</a></li>
-                        <li class="nav__item"><a href="#contact" class="nav__link">Contact</a></li>
-                    </ul>
-                </div>
+    <section id="about" class="alt">
+      <div class="wrap about">
+        <div class="reveal">
+          <span class="eyebrow">About</span>
+          <h2>Turning facilities processes into working systems</h2>
+          <p>I'm an Application Software Consultant at Virtual IT in Saudi Arabia, implementing Planon CAFM / IWMS for healthcare, cultural and real-estate organisations. Before that I led the CAFM software section at SIAC Assets and Facilities Management (IBM Maximo), and spent three and a half years as a CAFM system engineer at Smart Village (MRI Software).</p><p>I take a business requirement from the client's blueprint all the way to a configured, tested and adopted solution.</p>
+          <p>My work sits between the business and the system: running workshops, translating requirements into Planon statuses, transitions and approval lists, building branded self-service portals, preparing UAT scripts and training the people who will use it every day.</p>
+          <p>Because I started as a developer, I also build the small tools around the platform — scripts, imports, dashboards and internal web apps — that save teams time.</p>
+        </div>
+        <div class="card facts reveal">
+          <div class="fact"><em><svg width="20" height="20"><use href="#i-pin"/></svg></em><div><b>Based in</b><span>Saudi Arabia &amp; Egypt</span></div></div>
+          <div class="fact"><em><svg width="20" height="20"><use href="#i-wrench"/></svg></em><div><b>Focus</b><span>Planon · IBM Maximo · MRI Software · CAFM / IWMS</span></div></div>
+          <div class="fact"><em><svg width="20" height="20"><use href="#i-cap"/></svg></em><div><b>Education</b><span>B.Sc. Computer Science — Excellent (2018)</span></div></div>
+          <div class="fact"><em><svg width="20" height="20"><use href="#i-lang"/></svg></em><div><b>Languages</b><span>Arabic (native) · English (professional)</span></div></div>
+        </div>
+      </div>
+    </section>
 
-                <div class="nav__toggle" id="nav-toggle">
-                    <i class='bx bx-menu'></i>
-                </div>
-            </nav>
-        </header>
+    <section id="services">
+      <div class="wrap">
+        <span class="eyebrow">Expertise</span>
+        <h2>What I deliver</h2>
+        <p class="sub">End-to-end Planon delivery — from the first workshop to user acceptance and handover.</p>
+        <div class="grid3">
+          <div class="card svc reveal"><div class="ic"><svg><use href="#i-flow"/></svg></div><h3>Workflow design &amp; configuration</h3><p>Multi-step approval cycles built from the client blueprint: user statuses, transitions, user groups, SQL-filtered approval lists and email notifications.</p></div>
+          <div class="card svc reveal"><div class="ic"><svg><use href="#i-portal"/></svg></div><h3>Planon Self-Service portals</h3><p>Branded request portals with card tiles, guided booking pages, confirmations and a communication log every role can follow — styled to the client's identity.</p></div>
+          <div class="card svc reveal"><div class="ic"><svg><use href="#i-wrench"/></svg></div><h3>Maintenance management</h3><p>Planned preventive maintenance programmes, checklists and job tickets, reactive work orders, SLA escalation and contractor follow-up.</p></div>
+          <div class="card svc reveal"><div class="ic"><svg><use href="#i-space"/></svg></div><h3>Space &amp; asset management</h3><p>Location hierarchies, space classification, asset registers linked to PPM, asset relocation requests and data imports through the import toolkit.</p></div>
+          <div class="card svc reveal"><div class="ic"><svg><use href="#i-chart"/></svg></div><h3>Reporting &amp; dashboards</h3><p>Power BI and Planon dashboards for KPIs, PPM compliance and work-order status — reviewed, filtered and branded for management.</p></div>
+          <div class="card svc reveal"><div class="ic"><svg><use href="#i-check"/></svg></div><h3>UAT, training &amp; support</h3><p>Numbered UAT test scripts per role, test runs with evidence, sign-off documents, end-user training and post-go-live support.</p></div>
+        </div>
+      </div>
+    </section>
 
-        <main class="l-main">
-            <!--===== HOME =====-->
-            <section class="home" id="home">
-                <div class="home__container bd-grid">
-                    <h1 class="home__title"><span>WEL</span><br>COME!</h1>
-
-                    <div class="home__scroll">
-                        <a href="#about" class="home__scroll-link"><i class='bx bx-up-arrow-alt' ></i>Scroll down</a>
-                    </div>
-
-                    <img src="assets/img/ramy.png" alt="" class="home__img">
-                </div>
-            </section>
-            
-            <!--===== ABOUT =====-->
-            <section class="about section" id="about">
-                <h2 class="section-title">Who I'm</h2>
-
-                <div class="about__container bd-grid">
-                    <div class="about__img">
-                        <img src="assets/img/ramy.png" alt="">
-                    </div>
-
-                    <div>
-                        <h2 class="about__subtitle">I'm Ramy Abadeer</h2>
-                        <span class="about__profession"><b>Backend Web Developer & Moblie Developer || Freelance </b></span>
-                        <p class="about__text">
-                            Creative developer with excellent knowledge of the software and programming languages relevant to web development, Experienced working with teams and individuals, Solid understanding of the full web development life-cycle. <p/>
-                            <span class="about__profession"><b>EDUCATION & PERSONAL INFO</b></span>
-                            <p class="about__text">2014 - 2018
-                            Culture and Science institutes - Computer Science Institute, October 6 City
-                             B.Sc. of Computer Science<br>
-                            Graduation project: E-learning web application<br>
-                                Total grade: Excellent<br>
-                                Birthday: 30 / 9 / 1994 <br>
-                                Military status: Exempted <br>
-                                </p>
-                                                
-                        <span class="about__profession"><b>EXPERIANCE</b></span>
-                        <p class="about__text"><B>System Administrator & Software Developer at Smart Villages Development and Management Company (SVC) From Aug-2020 : Persent<br><br></B>
-                       
-                        1) Responsible for overall administration and management of the company's CAFM system<br>
-                        2)  Ensure the CAFM system is configured as per Facilities Services IT standards & Contractual requirements.<br>
-                        3)  To add all the locations as per hierarchy. Ensure asset data is structured as per Facilities Services data standards and link those assets to PPM.<br>
-                        4)  To monitor, plan and schedule the PPM for Auto pop-up and reactive workloads for both in-house staff and Contractors.<br>
-                        5)  To ensure that asset data and PPM schedule are correctly entered as per location, stored, and maintained.<br>
-                        6)  To import the data using the import toolkit.<br>
-                        7)  To install CAFM live portal and give the training to use the portal on-site for contract Admin and client.<br>
-                        8)  Provide technical support to all end-users of the CAFM systems.<br>
-                        9) To provide Planned Preventive Maintenance (PPM) work orders, in accordance with pre-program of work.<br>
-                        10)  To raise Reactive Maintenance (RM) work orders for technical staff.<br>
-                        11)  To update and close the completed task in the system. To generate monthly KPI Dashboard Crystal reports PPM summary. Also, auto-generate reporting data on PPM and RM was carried out to ascertain status.<br>
-                        12)  Training to the new staff, managers, and site people in the use of systems as required.<br>
-                        
-                         <p class="about__text"><B>HelpDesk Specialist At Enova by voila from Dec-2018 : July-2020
-                        Project CCHE 57357.</B><BR>
-                        Responsibilities: Serving as the first point of contact for customers seeking technical assistance over the phone or email;
-                        Performing remote troubleshooting through diagnostic techniques and pertinent questions; Determining the best solution
-                        based on the issue and details provided by customers.
-                        <br><br>
-                        <a type="submit" href="https://mega.nz/file/FwojAAZQ#mequ4lLXXqGe7rk3dU28-lztC3CMkbgQGP9NxxnALv4" target="_blank" class="contact__button1">Download CV</a>
-                      </p>   
-
-                        <div class="about__social">
-                            
-                            <br>
-                            <a href="https://www.linkedin.com/in/ramy-abadeer-928942183/" target="_blank" class="about__social-icon"><i class='bx bxl-linkedin' ></i></a>
-                            <a href="https://github.com/Ramy-Abadeer" target="_blank" class="about__social-icon"><i class='bx bxl-github' ></i></a>
-                            <a href="https://api.whatsapp.com/send?phone=01027383999" target="_blank" class="about__social-icon"><i class='bx bxl-whatsapp' ></i></a>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!--===== SKILLS =====-->
-            <section class="skills section" id="skills">
-                <h2 class="section-title">Skills</h2>
-
-                <div class="skills__container bd-grid">
-                    <div class="skills__box">
-                        <h3 class="skills__subtitle">Skills</h3>
-                        <span class="skills__name">HTML5</span>
-                        <span class="skills__name">CSS3</span>
-                        <span class="skills__name">BOOTSTRAP</span>
-                        <span class="skills__name">JavaScrpit</span>
-                        <span class="skills__name">jQuery</span>
-                        <span class="skills__name">Angularjs</span>
-                        
-                        <h3 class="skills__subtitle"></h3>
-                        <span class="skills__name">PHP</span> 
-                        <span class="skills__name">MYSQL</span>
-                        <span class="skills__name">Laravel</span> 
-                        <span class="skills__name">MVC - OOP</span>    
-                        <span class="skills__name">API</span>  
-                        <span class="skills__name">C++</span>
-                        <span class="skills__name">Dart</span>
-                        <span class="skills__name">Flutter</span>                   
-                    </div>
-
-                    <div class="skills__img">
-                        <img src="assets/img/skill.jpg" alt="">
-                    </div>
-                </div>
-            </section>
-
-            <!--===== PORTFOLIO =====-->
-            <section class="portfolio section" id="portfolio">
-                <h2 class="section-title">Portfolio</h2>
-
-                <div class="portfolio__container bd-grid">
-                    <div class="portfolio__img">
-                        <img  src="assets/img/work1.jpg" alt="">
-
-                        <div class="portfolio__link">
-                            <a href="#" target="_blank" class="portfolio__link-name">ISIS HOTEL</a>
-                        </div>
-                    </div>
-                    <div class="portfolio__img">
-                        <img src="assets/img/work4.png" alt="">
-
-                        <div class="portfolio__link">
-                            <a href="https://ia-om.com/" target="_blank" class="portfolio__link-name"> LMS system </a>
-                        </div>
-                    </div> 
-                    <div class="portfolio__img">
-                        <img src="assets/img/svc-portal.png" alt="">
-
-                        <div class="portfolio__link">
-                            <a href="https://svc-portal.com/index.php" target="_blank" class="portfolio__link-name"> SVC - PORTAL</a>
-                        </div>
-                    </div>
-                    
-                </section>
-                    <section class="portfolio section" id="portfolio">
-                <h2 class="section-title">CERTIFICATIES</h2>
-                <div class="portfolio__container bd-grid">
-                    <div class="portfolio__img">
-                        <img src="assets/img/Capture5.PNG" alt="">
-
-                        <div class="portfolio__link">
-                            <a href="https://www.coursera.org/account/accomplishments/verify/LMESADAFDTDZ" target="_blank" class="portfolio__link-name">Building Web Applications in PHP</a>
-                         </div>
-                     </div>
-                    <div class="portfolio__img">
-                        <img src="assets/img/Capture3.PNG" alt="">
-
-                        <div class="portfolio__link">
-                            <a href="https://www.coursera.org/account/accomplishments/verify/44PCTZZJBKYF" target="_blank" class="portfolio__link-name">Python Basics CERTIFICATE</a>
-                         </div>
-                     </div>
-                   
-                    <div class="portfolio__img">
-                        <img src="assets/img/Capture.PNG" alt="">
-
-                        <div class="portfolio__link">
-                            <a href="https://drive.google.com/file/d/1NrHu-wjhCTA5_ARqwzBzZRFkFdCs_m8p/view?usp=sharing" target="_blank" class="portfolio__link-name">WEB CHALLENGER CERTIFICATE</a>
-                        </div>
-                    </div>
-                    
-                    <div class="portfolio__img">
-                        <img src="assets/img/Capture2.PNG" alt="">
-
-                        <div class="portfolio__link">
-                            <a href="https://drive.google.com/file/d/1Z9TF3BDLlHqqK4k57FlGmBLoNhRqnpns/view?usp=sharing "target="_blank" class="portfolio__link-name">T-SQL CERTIFICATE</a>
-                        </div>
-                    </div>
-                    
-                 <div class="portfolio__img">
-                        <img src="assets/img/Capture4.PNG" alt="">
-
-                        <div class="portfolio__link">
-                            <a href="https://drive.google.com/file/d/1RAWhpmyLgRhHJ_FTscIiUirYnnsLAtra/view?usp=sharing" target="_blank" class="portfolio__link-name">FULL STACK PART1 CERTIFICATE</a>
-                      
-                        
-                    </div>
-                    </div>
-                </div>
-            </section>
-
-            <!--===== CONTACT =====-->
-            <section class="contact section" id="contact">
-                <h2 class="section-title">Contact</h2>
-
-                <div class="contact__container bd-grid">
-                    <div class="contact__info">
-                        <h3 class="contact__subtitle">EMAIL</h3>
-                        <span class="contact__text">ramyabadeer6@gmal.com</span>
-
-                        <h3 class="contact__subtitle">PHONE</h3>
-                        <span class="contact__text">+20 120 0620 329</span><br>
-                        <span class="contact__text">+20 102 7383 999</span>
-
-                        <h3 class="contact__subtitle">ADDRESS</h3>
-                        <span class="contact__text">5th District, 6th of October City
-                        Giza, Egypt</span>
-                    </div>
-
-                    <form action="" class="contact__form">
-                        <div class="contact__inputs">
-                            <input type="text" placeholder="Name" class="contact__input">
-                            <input type="mail" placeholder="Email" class="contact__input">
-                        </div>
-
-                        <textarea name="" id="" cols="0" rows="8" class="contact__input" placeholder="Say Hello!"></textarea>
-
-                        <input type="submit" value="Submit" class="contact__button">
-                    </form>
-                </div>
-            </section>
-        </main>
-
-        <!--===== FOOTER =====-->
-        <footer class="footer section">
-            <div class="footer__container bd-grid">
-                <div class="footer__data">
-                    <h2 class="footer__title">Ramy Abadeer</h2>
-                    <p class="footer__text">I'm Ramy Abadeer and this is my personal website</p><br>
-                    <h2 class="footer__title">Favorite Quote</h2>
-                <p class="footer__text">Programming isn't a job it's a mind set</p>
-                </div>
-
-                <div class="footer__data">
-                    <h2 class="footer__title">EXPLORE</h2>
-                    <ul>
-                        <li><a href="#home" class="footer__link">Home</a></li>
-                        <li><a href="#about" class="footer__link">About</a></li>
-                        <li><a href="#skills" class="footer__link">Skills</a></li>
-                        <li><a href="#portfolio" class="footer__link">Portfolio</a></li>
-                        <li><a href="#Contact" class="footer__link">Contact</a></li>
-                    </ul>
-                </div>
-                
-                <div class="footer__data">
-                    <h2 class="footer__title">FOLLOW</h2>
-                    <a href="https://www.facebook.com/ramy.nashaat.3/" target="_blank" class="footer__social"><i class='bx bxl-facebook' ></i></a>
-                    <a href="https://www.instagram.com/ramy_abadeer_94/" target="_blank" class="footer__social"><i class='bx bxl-instagram' ></i></a>
-                    <a href="https://api.whatsapp.com/send?phone=01200620329" target="_blank" class="footer__social"><i class='bx bxl-whatsapp' ></i></a>
-                    
-                    <!--<audio  controls autoplay loop>
-                      <source src="assets/img/Desperado.mp3" type="audio/mpeg">
-                    </audio>--> 
-                </div>
-
-
+    <section id="experience" class="alt">
+      <div class="wrap">
+        <span class="eyebrow">Experience</span>
+        <h2>Where I've worked</h2>
+        <p class="sub">Eight years in facilities systems — from CAFM support to leading Maximo and implementing Planon.</p>
+        <div class="tl">
+          <article class="job reveal">
+            <span class="dot"></span>
+            <div class="card">
+              <div class="job-head"><h3>Application Software Consultant</h3><span class="co">Virtual IT</span><span class="when">Dec 2025 – Present · Saudi Arabia</span></div>
+              <ul>
+                <li>Implement and configure Planon CAFM / IWMS for clients including ITHRA (King Abdulaziz Center for World Culture), Al Ahsa Health Cluster, Saudi German Hospital, RSG and AL BALAD.</li>
+                <li>Analyse business processes and translate them into Planon workflows — key management, furniture requests, meeting-room and venue reservations, asset relocation and work-order escalation.</li>
+                <li>Build branded Planon Self-Service portals and booking pages with custom JavaScript and CSS.</li>
+                <li>Run system testing and UAT, develop reports and dashboards, support deployments, and train users through and after go-live.</li>
+              </ul>
+              <div class="tags"><span class="tag">Planon</span><span class="tag">Self-Service</span><span class="tag">Workflows</span><span class="tag">UAT</span><span class="tag">Power BI</span></div>
             </div>
-        </footer>
+          </article>
+          <article class="job past reveal">
+            <span class="dot"></span>
+            <div class="card">
+              <div class="job-head"><h3>CAFM Software Section Head</h3><span class="co">SIAC Assets and Facilities Management</span><span class="when">Dec 2023 – Nov 2025 · Egypt</span></div>
+              <ul>
+                <li>Led the implementation and configuration of IBM Maximo — custom workflows, data fields and reports.</li>
+                <li>Worked with IT teams to integrate Maximo with other business systems.</li>
+                <li>Analysed maintenance data and produced reports that supported management decisions; configured compliance monitoring and reporting.</li>
+                <li>Refined workflows with end users to remove bottlenecks, and trained and supported facility-management teams.</li>
+              </ul>
+              <div class="tags"><span class="tag">IBM Maximo</span><span class="tag">CMMS</span><span class="tag">Integration</span><span class="tag">Reporting</span></div>
+            </div>
+          </article>
+          <article class="job past reveal">
+            <span class="dot"></span>
+            <div class="card">
+              <div class="job-head"><h3>Sr. CAFM System Engineer</h3><span class="co">Smart Village Development &amp; Management Co. (SVC)</span><span class="when">Jul 2020 – Dec 2023 · Egypt</span></div>
+              <ul>
+                <li>Administered the company's CAFM systems, including MRI Software, as CAFM System Engineer and then Senior Engineer.</li>
+                <li>Structured location and asset data and linked assets to PPM schedules.</li>
+                <li>Planned and monitored preventive and reactive work orders for in-house staff and contractors.</li>
+                <li>Installed the CAFM live portal and trained contract administrators and clients; produced monthly KPI dashboards and PPM / RM reports in Crystal Reports.</li>
+              </ul>
+              <div class="tags"><span class="tag">MRI Software</span><span class="tag">PPM</span><span class="tag">Crystal Reports</span><span class="tag">Live portal</span></div>
+            </div>
+          </article>
+          <article class="job past reveal">
+            <span class="dot"></span>
+            <div class="card">
+              <div class="job-head"><h3>CAFM Administrator</h3><span class="co">Enova by Veolia — CCHE 57357 project</span><span class="when">Dec 2018 – Jul 2020 · Egypt</span></div>
+              <ul>
+                <li>First point of contact for CAFM users on the Children's Cancer Hospital Egypt 57357 project; diagnosed and resolved issues by phone and email.</li>
+                <li>Managed CAFM user accounts, roles and permissions, and kept asset, location and work-order data accurate.</li>
+                <li>Supported planned and reactive work orders, prepared operational reports and wrote user guides and FAQs.</li>
+              </ul>
+              <div class="tags"><span class="tag">CAFM support</span><span class="tag">Data quality</span><span class="tag">User training</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-        <!--===== SCROLL REVEAL =====-->
-        <script src="https://unpkg.com/scrollreveal"></script>
+    <section id="projects">
+      <div class="wrap">
+        <span class="eyebrow">Selected work</span>
+        <h2>Projects</h2>
+        <p class="sub">A sample of the solutions I've designed and delivered.</p>
+        <div class="grid3">
+          <div class="card proj reveal"><span class="kind">Planon · Culture</span><h3>Meeting-room &amp; venue reservations</h3><p>Booking wizard in Planon Self-Service with quick time picks, working-hours checks, room cards with approval badges and standard / limited-access approval paths.</p><div class="tags"><span class="tag">ITHRA</span><span class="tag">Self-Service</span></div></div>
+          <div class="card proj reveal"><span class="kind">Planon · Culture</span><h3>Key &amp; furniture request workflows</h3><p>Approval cycles from requester to manager to service teams, with a communication log visible to every role, confirmations and field locks — then UAT with every role.</p><div class="tags"><span class="tag">ITHRA</span><span class="tag">Workflows</span></div></div>
+          <div class="card proj reveal"><span class="kind">Planon · Healthcare</span><h3>Asset relocation &amp; sub-orders</h3><p>Order flow for relocating medical assets with sub-orders per service team, Arabic-branded self-service pages and space classification for a regional health cluster.</p><div class="tags"><span class="tag">Al Ahsa Health Cluster</span><span class="tag">Assets</span></div></div>
+          <div class="card proj reveal"><span class="kind">Planon · Maintenance</span><h3>PPM programmes &amp; SLA escalation</h3><p>Preventive maintenance checklists for auditorium and building assets, QR-coded job tickets, and escalation rules when response times are missed.</p><div class="tags"><span class="tag">PPM</span><span class="tag">SLA</span></div></div>
+          <div class="card proj reveal"><span class="kind">Reporting</span><h3>Facilities KPI dashboards</h3><p>Power BI dashboards for work-order status, PPM compliance and SLA — with checked filters, slicers and the client's brand theme.</p><div class="tags"><span class="tag">Power BI</span></div></div>
+          <div class="card proj reveal"><span class="kind">Software</span><h3>Business web applications</h3><p>Finance &amp; project-management and invoicing systems for engineering and contracting companies — expenses, quotations, approvals and live reports.</p><div class="tags"><span class="tag">Node.js</span><span class="tag">React</span><span class="tag">SQL</span></div></div>
+        </div>
+        <h3 style="margin:48px 0 18px;font-size:20px">Earlier web work</h3>
+        <div class="shots">
+          <div class="card shot reveal"><div class="img"><img src="assets/img/svc-portal.png" alt="SVC portal" loading="lazy"></div><div class="body"><b>SVC Portal</b><span class="muted" style="font-size:13px">PHP · MySQL</span></div></div>
+          <div class="card shot reveal"><div class="img"><img src="assets/img/work4.png" alt="Learning management system" loading="lazy"></div><div class="body"><b>Learning management system</b><span class="muted" style="font-size:13px">Laravel</span></div></div>
+          <div class="card shot reveal"><div class="img"><img src="assets/img/work1.jpg" alt="Isis Hotel website" loading="lazy"></div><div class="body"><b>Isis Hotel website</b><span class="muted" style="font-size:13px">HTML · CSS · JS</span></div></div>
+        </div>
+      </div>
+    </section>
 
-        <!--===== MAIN JS =====-->
-        <script src="assets/js/main.js"></script>
-    </body>
+    <section id="skills" class="alt">
+      <div class="wrap">
+        <span class="eyebrow">Skills</span>
+        <h2>Toolbox</h2>
+        <div class="skills">
+          <div class="card reveal"><h3><em>P</em>Planon &amp; facilities</h3><div class="tags">
+            <span class="tag">Planon ProCenter</span><span class="tag">Planon Self-Service (PSS)</span><span class="tag">IBM Maximo</span><span class="tag">MRI Software</span><span class="tag">Workflow &amp; status design</span><span class="tag">Approval lists</span><span class="tag">User groups &amp; authorisation</span><span class="tag">Notifications</span><span class="tag">PPM &amp; reactive maintenance</span><span class="tag">Space management</span><span class="tag">Asset management</span><span class="tag">Import toolkit</span><span class="tag">SLA</span><span class="tag">CAFM administration</span>
+          </div></div>
+          <div class="card reveal"><h3><em>D</em>Delivery</h3><div class="tags">
+            <span class="tag">Requirements workshops</span><span class="tag">Business blueprints / FDS</span><span class="tag">UAT scripts &amp; sign-off</span><span class="tag">End-user training</span><span class="tag">Technical support</span><span class="tag">Documentation</span>
+          </div></div>
+          <div class="card reveal"><h3><em>R</em>Reporting &amp; data</h3><div class="tags">
+            <span class="tag">Power BI</span><span class="tag">SQL / T-SQL</span><span class="tag">System integration</span><span class="tag">Crystal Reports</span><span class="tag">Excel</span><span class="tag">Data migration</span>
+          </div></div>
+          <div class="card reveal"><h3><em>&lt;/&gt;</em>Development</h3><div class="tags">
+            <span class="tag">JavaScript</span><span class="tag">HTML5 &amp; CSS3</span><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">PHP / Laravel</span><span class="tag">MySQL</span><span class="tag">Python</span><span class="tag">REST APIs</span><span class="tag">Git &amp; GitHub</span>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="certs">
+      <div class="wrap">
+        <span class="eyebrow">Learning</span>
+        <h2>Certifications &amp; education</h2>
+        <div class="certs">
+          <a class="card cert reveal" href="https://www.coursera.org/account/accomplishments/verify/LMESADAFDTDZ" target="_blank" rel="noopener"><em><svg width="20" height="20"><use href="#i-award"/></svg></em><div><b>Building Web Applications in PHP</b><span>University of Michigan · Coursera</span></div></a>
+          <a class="card cert reveal" href="https://www.coursera.org/account/accomplishments/verify/44PCTZZJBKYF" target="_blank" rel="noopener"><em><svg width="20" height="20"><use href="#i-award"/></svg></em><div><b>Python Basics</b><span>Coursera</span></div></a>
+          <a class="card cert reveal" href="https://drive.google.com/file/d/1Z9TF3BDLlHqqK4k57FlGmBLoNhRqnpns/view?usp=sharing" target="_blank" rel="noopener"><em><svg width="20" height="20"><use href="#i-award"/></svg></em><div><b>T-SQL</b><span>Certificate</span></div></a>
+          <a class="card cert reveal" href="https://drive.google.com/file/d/1RAWhpmyLgRhHJ_FTscIiUirYnnsLAtra/view?usp=sharing" target="_blank" rel="noopener"><em><svg width="20" height="20"><use href="#i-award"/></svg></em><div><b>Full Stack Web Development — Part 1</b><span>Certificate</span></div></a>
+          <a class="card cert reveal" href="https://drive.google.com/file/d/1NrHu-wjhCTA5_ARqwzBzZRFkFdCs_m8p/view?usp=sharing" target="_blank" rel="noopener"><em><svg width="20" height="20"><use href="#i-award"/></svg></em><div><b>Web Challenger</b><span>Certificate</span></div></a>
+          <div class="card cert reveal"><em style="background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)"><svg width="20" height="20"><use href="#i-cap"/></svg></em><div><b>B.Sc. Computer Science</b><span>Computer Science Institute, Culture &amp; Science City, 6th of October · 2014–2018 · Grade: Excellent</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact reveal">
+          <div>
+            <span class="eyebrow">Contact</span>
+            <h2>Let's talk about your CAFM project</h2>
+            <p class="sub" style="margin-bottom:0">Planning a Planon or Maximo rollout, a new workflow or a self-service portal? Send me a message — I usually reply within a day.</p>
+          </div>
+          <div class="clinks">
+            <a class="clink" href="mailto:ramyabadeer6@gmail.com"><em><svg width="20" height="20"><use href="#i-mail"/></svg></em><div><b>Email</b><span>ramyabadeer6@gmail.com</span></div></a>
+            <a class="clink" href="https://www.linkedin.com/in/ramyabadeer/" target="_blank" rel="noopener"><em><svg width="20" height="20"><use href="#i-in"/></svg></em><div><b>LinkedIn</b><span>linkedin.com/in/ramyabadeer</span></div></a>
+            <a class="clink" href="https://wa.me/201200620329" target="_blank" rel="noopener"><em><svg width="20" height="20"><use href="#i-wa"/></svg></em><div><b>WhatsApp</b><span>Message me on WhatsApp</span></div></a>
+            <a class="clink" href="https://github.com/Ramy-Abadeer" target="_blank" rel="noopener"><em><svg width="20" height="20"><use href="#i-gh"/></svg></em><div><b>GitHub</b><span>github.com/Ramy-Abadeer</span></div></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap"><span>© <span id="yr">2026</span> Ramy Abadeer</span><span>Planon · Maximo · MRI · CAFM / IWMS</span></div></footer>
+
+  <script>
+    const root = document.documentElement, tbtn = document.getElementById('theme');
+    const setTheme = (t) => { root.dataset.theme = t; tbtn.querySelector('use').setAttribute('href', t === 'dark' ? '#i-sun' : '#i-moon'); };
+    setTheme(localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+    tbtn.onclick = () => { const t = root.dataset.theme === 'dark' ? 'light' : 'dark'; setTheme(t); localStorage.setItem('theme', t); };
+    const links = document.getElementById('links'), menu = document.getElementById('menu');
+    menu.onclick = () => { const o = links.classList.toggle('open'); menu.setAttribute('aria-expanded', o); };
+    links.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { links.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); }));
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    const secs = [...document.querySelectorAll('main section[id]')];
+    addEventListener('scroll', () => { const y = scrollY + 120; let cur = ''; for (const s of secs) if (s.offsetTop <= y) cur = s.id; links.querySelectorAll('a').forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + cur)); }, { passive: true });
+    document.getElementById('yr').textContent = new Date().getFullYear();
+  </script>
+</body>
 </html>
